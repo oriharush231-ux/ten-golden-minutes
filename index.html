@@ -134,7 +134,7 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
  .hero .eyebrow{margin-bottom:12px}.hero .rule{margin-bottom:14px}
  .hero .lede{font-size:15px;margin-bottom:18px}
 }
-@media(min-aspect-ratio:4/5) and (max-aspect-ratio:5/4) and (max-height:760px){.hero .lede,.hero .rule{display:none}.hero h1{font-size:clamp(28px,4.6vw,44px)}.hero .copy{width:min(40vw,440px)}}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:5/4) and (max-height:760px){.hero .lede,.hero .rule{display:none}.hero h1{font-size:clamp(28px,4.6vw,44px)}.hero .copy{width:min(58vw,520px)}.hero .cta{flex-wrap:nowrap}.hero .btn{min-height:44px;padding:.5em 1.15em;font-size:14.5px}}
 @media(min-aspect-ratio:5/4) and (max-height:600px){.hero .lede,.hero .rule{display:none}}
 @media(max-aspect-ratio:4/5){
  .hero{min-height:560px}
@@ -175,8 +175,22 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
 /* keep the words on the clean cloth: measure where the first deck starts on this screen and size the text to the space left of it */
 (()=>{const hero=document.querySelector('.hero'),img=hero.querySelector('img'),copy=hero.querySelector('.copy'),h1=copy.querySelector('h1');
 const B={desktop:[990,2752,1536],tablet:[786,2048,1536]};
+const SQ=[[[727,1098],[418,1198],[401,1148],[316,856],[608,770],[715,1047]],[[1094,1045],[800,1143],[686,859],[675,809],[953,725],[1089,994]],[[1462,941],[1461,992],[1182,1087],[1040,812],[1034,761],[1300,680]]];
+function topAt(P,x){let t=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const [x1,y1]=P[i],[x2,y2]=P[j];if((x1<=x&&x<=x2)||(x2<=x&&x<=x1)){const y=x1===x2?Math.min(y1,y2):y1+(y2-y1)*(x-x1)/(x2-x1);if(y<t)t=y}}return t}
+function fitSquare(){const W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/1536,H/1536);
+  const pp=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),ox=(W-1536*s)*(pp[0]||0),oy=(H-1536*s)*(isNaN(pp[1])?.5:pp[1]);
+  const eb=copy.querySelector('.eyebrow');if(eb)eb.style.display='';
+  const limit=()=>{let t=1e9;const L=copy.offsetLeft-8,R=L+copy.offsetWidth+16;for(let x=L;x<=R;x+=4){const ix=(x-ox)/s;for(const P of SQ){const y=topAt(P,ix);if(y<1e9)t=Math.min(t,oy+y*s)}}return t-18};
+  const bottom=()=>copy.offsetTop+copy.offsetHeight;
+  let fs=parseFloat(getComputedStyle(h1).fontSize);
+  while(bottom()>limit()&&fs>24){fs-=2;h1.style.fontSize=fs+'px'}
+  if(bottom()>limit()&&eb)eb.style.display='none';
+  if(bottom()>limit()){const top=Math.max(64,copy.offsetTop-(bottom()-limit()));copy.style.top=top+'px'}}
 function fit(){const src=img.currentSrc||img.src;const k=/tablet/.test(src)?'tablet':(/desktop/.test(src)?'desktop':null);
-  copy.style.width='';copy.style.top='';h1.style.fontSize='';hero.classList.toggle('fitted',!!k);if(!k)return;
+  copy.style.width='';copy.style.top='';h1.style.fontSize='';hero.classList.toggle('fitted',!!k);
+  if(/square/.test(src)){fitSquare();return}
+  {const eb=copy.querySelector('.eyebrow');if(eb)eb.style.display=''}
+  if(!k)return;
   const [px,IW,IH]=B[k],r=hero.getBoundingClientRect(),s=Math.max(r.width/IW,r.height/IH);
   const pos=parseFloat(getComputedStyle(img).objectPosition)/100,ox=(r.width-IW*s)*(isNaN(pos)?.5:pos);
   const prodLeft=ox+px*s,cl=copy.getBoundingClientRect().left-r.left;
