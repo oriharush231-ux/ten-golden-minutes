@@ -103,11 +103,12 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
 <main id="main">
 <!-- ============ HERO: the reference photograph, the client's own decks on the linen, the words on the clean cloth ============ -->
 <style>
-.hero{position:relative;z-index:2;height:100vh;height:100svh;min-height:460px;overflow:hidden;background:transparent}
+.hero{position:relative;z-index:2;height:100vh;height:100svh;min-height:460px;overflow:hidden;background:#d7c7b6 url(linen-stage.webp) 0 0/cover}
 :root{--fade:clamp(70px,15vh,170px)}
 @media(max-aspect-ratio:4/5){:root{--fade:56px}}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
-.hero picture img{object-fit:cover;object-position:30% 50%;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--fade)),rgba(0,0,0,.55) calc(100% - var(--fade)*.45),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--fade)),rgba(0,0,0,.55) calc(100% - var(--fade)*.45),transparent)}
+.hero picture img{object-fit:cover;object-position:30% 0%}
+.hero picture{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.1) calc(var(--ht1,96px)*.55),#000 var(--ht1,96px),#000 calc(100% - var(--fade)),rgba(0,0,0,.55) calc(100% - var(--fade)*.45),transparent);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.1) calc(var(--ht1,96px)*.55),#000 var(--ht1,96px),#000 calc(100% - var(--fade)),rgba(0,0,0,.55) calc(100% - var(--fade)*.45),transparent)}
 .hero .copy{position:absolute;z-index:2;left:max(5.5vw,36px);top:52%;translate:0 -50%;width:min(29vw,450px);text-align:right;color:var(--ink)}
 .hero .eyebrow{display:block;margin:0 0 20px;color:#4a4339;font-size:13px;letter-spacing:.38em}
 .hero .rule{display:block;width:44px;height:1px;background:rgba(29,27,24,.45);margin:0 0 22px auto}
@@ -116,7 +117,7 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
 .hero .cta{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
 .hero.fitted h1{white-space:nowrap}
 @media(max-aspect-ratio:3/2) and (min-aspect-ratio:5/4){
- .hero picture img{object-position:100% 50%}
+ .hero picture img{object-position:100% 0%}
  .hero .copy{width:min(32vw,400px);left:max(4vw,26px)}
  .hero h1{font-size:clamp(36px,4.4vw,58px)}.hero .lede{font-size:16px}
  .hero .btn{padding-inline:15px;font-size:15px}
@@ -130,7 +131,7 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
  .hero .btn{min-width:min(100%,170px);justify-content:center}
 }
 @media(min-aspect-ratio:4/5) and (max-aspect-ratio:5/4){
- .hero picture img{object-position:0% 40%}
+ .hero picture img{object-position:0% 0%}
  .hero .copy{top:clamp(84px,12%,140px);translate:none;left:max(5vw,24px);width:min(44vw,480px)}
  .hero h1{font-size:clamp(30px,5.4vw,66px);margin-bottom:14px}
  .hero .eyebrow{margin-bottom:12px}.hero .rule{margin-bottom:14px}
@@ -177,18 +178,25 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
 /* keep the words on the clean cloth: measure where the first deck starts on this screen and size the text to the space left of it */
 (()=>{const hero=document.querySelector('.hero'),img=hero.querySelector('img'),copy=hero.querySelector('.copy'),h1=copy.querySelector('h1');
 const B={desktop:[990,2752,1536],tablet:[786,2048,1536]};
+const CAN={desktop:[195,2752,1536],tablet:[195,2048,1536],square:[195,1536,1536]};let SH=0;
+function lift(src){img.style.translate='';const k=/square/.test(src)?'square':(/tablet/.test(src)?'tablet':(/desktop/.test(src)?'desktop':null));
+  const hb=document.getElementById('top').getBoundingClientRect().bottom;hero.style.setProperty('--ht1',Math.round(hb+26)+'px');
+  if(!k)return 0;const [cy,IW,IH]=CAN[k],W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/IW,H/IH);
+  const pp=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),oy=(H-IH*s)*(isNaN(pp[1])?.5:pp[1]);
+  const sh=Math.max(0,Math.ceil(hb+30-(oy+cy*s)));if(sh)img.style.translate='0 '+sh+'px';return sh}
 const SQ=[[[727,1098],[418,1198],[401,1148],[316,856],[608,770],[715,1047]],[[1094,1045],[800,1143],[686,859],[675,809],[953,725],[1089,994]],[[1462,941],[1461,992],[1182,1087],[1040,812],[1034,761],[1300,680]]];
 function topAt(P,x){let t=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const [x1,y1]=P[i],[x2,y2]=P[j];if((x1<=x&&x<=x2)||(x2<=x&&x<=x1)){const y=x1===x2?Math.min(y1,y2):y1+(y2-y1)*(x-x1)/(x2-x1);if(y<t)t=y}}return t}
 function fitSquare(){const W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/1536,H/1536);
-  const pp=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),ox=(W-1536*s)*(pp[0]||0),oy=(H-1536*s)*(isNaN(pp[1])?.5:pp[1]);
+  const pp=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),ox=(W-1536*s)*(pp[0]||0),oy=(H-1536*s)*(isNaN(pp[1])?.5:pp[1])+SH;
   const eb=copy.querySelector('.eyebrow');if(eb)eb.style.display='';
+  const maxR=ox+890*s-16;if(copy.offsetLeft+copy.offsetWidth>maxR)copy.style.width=Math.max(230,maxR-copy.offsetLeft)+'px';
   const limit=()=>{let t=1e9;const L=copy.offsetLeft-8,R=L+copy.offsetWidth+16;for(let x=L;x<=R;x+=4){const ix=(x-ox)/s;for(const P of SQ){const y=topAt(P,ix);if(y<1e9)t=Math.min(t,oy+y*s)}}return t-18};
   const bottom=()=>copy.offsetTop+copy.offsetHeight;
   let fs=parseFloat(getComputedStyle(h1).fontSize);
   while(bottom()>limit()&&fs>24){fs-=2;h1.style.fontSize=fs+'px'}
   if(bottom()>limit()&&eb)eb.style.display='none';
   if(bottom()>limit()){const top=Math.max(64,copy.offsetTop-(bottom()-limit()));copy.style.top=top+'px'}}
-function fit(){const src=img.currentSrc||img.src;const k=/tablet/.test(src)?'tablet':(/desktop/.test(src)?'desktop':null);
+function fit(){const src=img.currentSrc||img.src;SH=lift(src);const k=/tablet/.test(src)?'tablet':(/desktop/.test(src)?'desktop':null);
   copy.style.width='';copy.style.top='';h1.style.fontSize='';hero.classList.toggle('fitted',!!k);
   if(/square/.test(src)){fitSquare();return}
   {const eb=copy.querySelector('.eyebrow');if(eb)eb.style.display=''}
