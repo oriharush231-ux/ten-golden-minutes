@@ -130,15 +130,15 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
 .split .mini{display:flex}
 .mini li{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
 .mini i{width:12px;height:16px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+@media(max-height:880px) and (max-width:999px){#cap0 p:not(.eyebrow){display:none}}
 @media(max-height:720px) and (max-width:1099px){#cap0 p:not(.eyebrow){display:none}#cap0 h1{font-size:clamp(34px,8vw,48px)}.cap .cta{margin-top:18px}}
 .shadowc{position:absolute;left:50%;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,15,.35),transparent);transform:translate(-50%,-50%);z-index:2}
 .pieces{position:absolute;inset:0;z-index:2;pointer-events:none}
 .dk,.boxph{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform}
-.dk{display:block;aspect-ratio:1174/1600;pointer-events:auto;cursor:pointer;z-index:2}
-.dk img{display:block;width:100%;height:100%;border-radius:2px;box-shadow:1px 1px 0 rgba(0,0,0,.08),2px 2px 0 var(--c),3px 3px 0 rgba(0,0,0,.1),4px 4px 0 var(--c),5px 5px 0 rgba(0,0,0,.12),6px 6px 0 var(--c),18px 26px 36px -14px rgba(50,35,15,.5)}
-.dk::after{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(115deg,rgba(255,255,255,.28),rgba(255,255,255,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.05));pointer-events:none}
-.dk:hover img,.dk:focus-visible img{box-shadow:1px 1px 0 rgba(0,0,0,.08),2px 2px 0 var(--c),3px 3px 0 rgba(0,0,0,.1),4px 4px 0 var(--c),5px 5px 0 rgba(0,0,0,.12),6px 6px 0 var(--c),22px 34px 44px -14px rgba(50,35,15,.55)}
-.boxph{z-index:3;height:auto;filter:drop-shadow(0 26px 26px rgba(50,35,15,.32))}
+.dk{display:block;aspect-ratio:1171/1631;pointer-events:auto;cursor:pointer;z-index:2;transition:translate .4s var(--ease)}
+.dk img{display:block;width:100%;height:100%}
+.dk:hover,.dk:focus-visible{translate:0 -10px}
+.boxph{z-index:3;height:auto}
 .hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12px/1 var(--en);letter-spacing:.3em;direction:ltr;color:var(--mute)}
 .hint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:line 2.4s ease-in-out infinite}
 @keyframes line{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -157,10 +157,10 @@ html.a-still .rv{opacity:1!important;transform:none!important}html.a-still .wipe
     <div class="cap last" id="cap3"><p class="eyebrow he">ועכשיו</p><h2>בחרו עולם — ופתחו אותו.</h2><p>לחיצה על חפיסה תיקח אתכם פנימה.</p></div>
     <div class="shadowc" id="floor" aria-hidden="true"></div>
     <div class="pieces" id="pieces">
-      <a class="dk" href="#deck-1" style="--c:var(--b1)" aria-label="חפיסה 1 — השתקפות"><img src="deck1.jpg" alt="חפיסת השתקפות, No. 1" width="760" height="1036"></a>
-      <a class="dk" href="#deck-2" style="--c:var(--b2)" aria-label="חפיסה 2 — חלומות"><img src="deck2.jpg" alt="חפיסת חלומות, No. 2" width="760" height="1036"></a>
-      <a class="dk" href="#deck-3" style="--c:var(--b3)" aria-label="חפיסה 3 — הכרת תודה"><img src="deck3.jpg" alt="חפיסת הכרת תודה, No. 3" width="760" height="1036"></a>
-      <img class="boxph" id="boxph" src="box-cut.webp" alt="המארז המלא של Ten Golden Minutes" width="777" height="972" fetchpriority="high">
+      <a class="dk" href="#deck-1" style="--c:var(--b1)" aria-label="חפיסה 1 — השתקפות"><img src="deck1-3d.webp" alt="חפיסת השתקפות, No. 1" width="1171" height="1631"></a>
+      <a class="dk" href="#deck-2" style="--c:var(--b2)" aria-label="חפיסה 2 — חלומות"><img src="deck2-3d.webp" alt="חפיסת חלומות, No. 2" width="1171" height="1631"></a>
+      <a class="dk" href="#deck-3" style="--c:var(--b3)" aria-label="חפיסה 3 — הכרת תודה"><img src="deck3-3d.webp" alt="חפיסת הכרת תודה, No. 3" width="1171" height="1631"></a>
+      <img class="boxph" id="boxph" src="box-3d.webp" alt="המארז המלא של Ten Golden Minutes" width="817" height="1042" fetchpriority="high">
     </div>
     <p class="hint" id="hint">SCROLL<i></i></p>
   </div>
@@ -260,7 +260,8 @@ html.a-contrast .ticker{background:#000}
 .play .niche{position:relative;width:min(470px,90vw);aspect-ratio:.92;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7%}
 .table{position:relative;width:min(400px,78vw);height:calc(min(400px,78vw)*.98);--cw:calc(min(400px,78vw)*.44)}
 .card,.table .deck{position:absolute;left:50%;bottom:4%;width:var(--cw);margin-left:calc(var(--cw)/-2)}
-.table .deck img{display:block;width:100%;height:100%;border-radius:2px}
+.table .deck{background:none!important;box-shadow:none!important;aspect-ratio:1171/1631;width:calc(var(--cw)*1.16)!important;margin-left:calc(var(--cw)*-.58)!important}
+.table .deck img{display:block;width:100%;height:100%}
 .table .deck{--dw:var(--cw);z-index:6;transform-origin:50% 100%;transform:scale(1.3);transition:transform .9s var(--ease),opacity .7s}
 .card{aspect-ratio:1174/1600;padding:0;border:0;background:none;cursor:pointer;perspective:900px;transform-origin:50% 135%;transition:transform .9s var(--ease),opacity .4s;z-index:calc(1 + var(--i))}
 .card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
@@ -300,7 +301,7 @@ html.a-contrast .ticker{background:#000}
         <button class="card" style="--i:2" aria-label="קלף 3"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>השתקפות</small><b>מתי בפעם האחרונה הרגשת גאווה בעצמך?</b><em>10:00</em></span></span></button>
         <button class="card" style="--i:3" aria-label="קלף 4"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>השתקפות</small><b>איזה רגש הכי קשה לך להראות לאחרים, ולמה?</b><em>10:00</em></span></span></button>
         <button class="card" style="--i:4" aria-label="קלף 5"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>השתקפות</small><b>באיזה מקום הכי קל לך להיות עצמך?</b><em>10:00</em></span></span></button>
-        <div class="deck" aria-hidden="true"><img src="deck1.jpg" alt="" width="760" height="1036" loading="lazy"></div>
+        <div class="deck" aria-hidden="true"><img src="deck1-3d.webp" alt="" width="1171" height="1631" loading="lazy"></div>
       </div></div>
       <p class="said" aria-live="polite" data-empty="פתחו את החפיסה ובחרו קלף אחד."></p>
       <div class="ctl"><button class="btn act">פתחו את החפיסה</button></div>
@@ -325,7 +326,7 @@ html.a-contrast .ticker{background:#000}
         <button class="card" style="--i:2" aria-label="קלף 3"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>חלומות</small><b>על מה חלמת לפני כמה שנים — והאם החלום הזה עדיין שם?</b><em>10:00</em></span></span></button>
         <button class="card" style="--i:3" aria-label="קלף 4"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>חלומות</small><b>מי האדם שהכי היה שמח לשמוע על החלום שלך?</b><em>10:00</em></span></span></button>
         <button class="card" style="--i:4" aria-label="קלף 5"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>חלומות</small><b>איזו המצאה הייתה הופכת את העולם למקום טוב יותר?</b><em>10:00</em></span></span></button>
-        <div class="deck" aria-hidden="true"><img src="deck2.jpg" alt="" width="760" height="1036" loading="lazy"></div>
+        <div class="deck" aria-hidden="true"><img src="deck2-3d.webp" alt="" width="1171" height="1631" loading="lazy"></div>
       </div></div>
       <p class="said" aria-live="polite" data-empty="פתחו את החפיסה ובחרו קלף אחד."></p>
       <div class="ctl"><button class="btn act">פתחו את החפיסה</button></div>
@@ -349,7 +350,7 @@ html.a-contrast .ticker{background:#000}
         <button class="card" style="--i:2" aria-label="קלף 3"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>הכרת תודה</small><b>איזה צליל, ריח או טעם עושה לך טוב בלב?</b><em>10:00</em></span></span></button>
         <button class="card" style="--i:3" aria-label="קלף 4"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>הכרת תודה</small><b>מה יש לך היום, שפעם רק חלמת עליו?</b><em>10:00</em></span></span></button>
         <button class="card" style="--i:4" aria-label="קלף 5"><span class="in"><span class="bk"><svg aria-hidden="true"><use href="#logo"/></svg></span><span class="fc"><small>הכרת תודה</small><b>על מה היית רוצה להגיד תודה לעצמך?</b><em>10:00</em></span></span></button>
-        <div class="deck" aria-hidden="true"><img src="deck3.jpg" alt="" width="760" height="1036" loading="lazy"></div>
+        <div class="deck" aria-hidden="true"><img src="deck3-3d.webp" alt="" width="1171" height="1631" loading="lazy"></div>
       </div></div>
       <p class="said" aria-live="polite" data-empty="פתחו את החפיסה ובחרו קלף אחד."></p>
       <div class="ctl"><button class="btn act">פתחו את החפיסה</button></div>
@@ -665,34 +666,34 @@ function render(){
   const hintGap=86;let acx,AW,top0,bot0,top1,bot1;
   if(split){const tW=clamp(.25*vw,270,380),g=Math.max(.045*vw,24),aL=Math.max(.03*vw,20),aR=vw-g-tW-Math.max(.035*vw,28);AW=aR-aL;acx=(aL+aR)/2;top0=top1=96;bot0=vh-hintGap;bot1=vh-44}
   else{AW=vw-32;acx=vw/2;top0=bottomOf(caps[0])+30;bot0=vh-hintGap;top1=Math.max(bottomOf(caps[1]),bottomOf(caps[2]),bottomOf(caps[3]))+30;bot1=vh-44}
-  const s0=clamp(Math.min(split?1.6:1.3,(bot0-top0)/(1.98*W),AW*.62/(1.75*W)),.36,1.7);
-  const sB=Math.min((bot1-top1)/(1.98*W),AW*.94/(3.05*W));
+  const s0=clamp(Math.min(split?1.7:1.5,(bot0-top0)/(1.86*W),AW*.66/(1.66*W)),.36,1.8);
+  const sB=Math.min((bot1-top1)/(1.86*W),AW*.95/(3.1*W));
   const tri=!split&&vw<700;
-  const s1=tri?clamp(Math.min(1.6,(bot1-top1)*.95/(3.42*W),AW*.98/(2.26*W)),.3,1.6):clamp(Math.min(1.6,(bot1-top1)*.94/(1.62*W),AW*.98/(3.34*W)),.3,1.6);
-  const sA=lerp(s0,Math.min(s0,sB),ease(seg(p,.1,.24)));
+  const s1=tri?clamp(Math.min(1.7,(bot1-top1)*.95/(3.4*W),AW*.98/(2.4*W)),.3,1.7):clamp(Math.min(1.7,(bot1-top1)*.96/(1.6*W),AW*.985/(3.6*W)),.3,1.7);
+  const sA=lerp(s0,sB,ease(seg(p,.1,.26)));
   const s=lerp(sA,s1,tC);
-  const oneH=W*s*1.95,oneW=W*s*1.75,th=W*s*1.62,tw=W*s*1.02;
+  const oneH=W*s*1.84,oneW=W*s*1.64,th=W*s*1.6,tw=W*s*1.14;
   const nH=lerp(oneH,th,tC);
   let centre=lerp((top0+bot0)/2,(top1+bot1)/2,tA);
   if(stat&&!split){const c=caps[3];centre=c.offsetTop+c.offsetHeight+30+nH/2;stage.style.height=(centre+nH/2+60)+'px'}else stage.style.height='';
   const nBottom=centre+nH/2,itemBottom=nBottom-.07*nH;
   const U=W*s,cx=acx;
-  const fin=tri?[.6,-.6,0]:[1.16,0,-1.16],finY=tri?[-.9,-.9,.9]:[0,0,0];
+  const fin=tri?[.62,-.62,0]:[1.22,0,-1.22],finY=tri?[-.9,-.9,.9]:[0,0,0];
   niches.forEach((n,i)=>place(n,lerp(cx,cx+fin[i]*U,tC),nBottom+finY[i]*U*tC,lerp(oneW,tw,tC),nH));
   hint.style.left=acx+'px';
   floor.style.top=itemBottom+'px';floor.style.left=cx+'px';floor.style.width=(U*lerp(1.4,3.3,tC))+'px';floor.style.opacity=tri?1-tC:1;
   /* the photographed box stands in the niche, then steps back as the decks come out of it */
-  const bw=1.24*U,bh=bw*972/777,bf=ease(seg(p,.4,.5));
+  const bw=1.36*U,bh=bw*1042/817,bf=ease(seg(p,.4,.5));
   boxph.style.width=bw+'px';
-  boxph.style.transform=`translate3d(${cx-bw/2}px,${itemBottom-bh+bf*.12*U}px,0) scale(${1-.12*bf})`;
+  boxph.style.transform=`translate3d(${cx-bw/2}px,${itemBottom-bh*.935+bf*.12*U}px,0) scale(${1-.12*bf})`;
   boxph.style.opacity=1-bf;boxph.style.visibility=bf>=1?'hidden':'visible';
-  const dw=.9*U,dh=dw*1600/1174,out=[[.98,-.02,7],[0,-.62,0],[-.98,-.02,-7]];
+  const dw=1.035*U,dh=dw*1631/1171,out=[[1.02,-.02,6],[0,split?-.6:-.46,0],[-1.02,-.02,-6]];
   decks.forEach((d,i)=>{
     const e=ease(seg(p,.18+.05*i,.46+.05*i));
     const mx=out[i][0]*e,my=out[i][1]*e,rot=out[i][2]*e;
     const x=lerp(mx,fin[i],tC)*U,y=lerp(my,finY[i],tC)*U,r=lerp(rot,0,tC);
     d.style.width=dw+'px';
-    d.style.transform=`translate3d(${cx+x-dw/2}px,${itemBottom+y-dh-.02*U*(1-tC)}px,0) rotate(${r}deg) scale(${lerp(.92,1,Math.max(e*.6,tC))})`;
+    d.style.transform=`translate3d(${cx+x-dw*.48}px,${itemBottom+y-dh*.925-.02*U*(1-tC)}px,0) rotate(${r}deg) scale(${lerp(.92,1,Math.max(e*.6,tC))})`;
     d.style.opacity=clamp(e*3+tC);
     d.style.zIndex=e>.5?4:2;
     d.tabIndex=p>.8?0:-1;
